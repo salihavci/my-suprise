@@ -1,23 +1,21 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import ImageSlider from "./components/ImageSlider";
+import Landing from "./components/Landing";
+import "./components/Slider.css";
 
 function App() {
+  const [showSlider, setShowSlider] = useState(false);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="main-container">
+      {!showSlider ? (
+        <Landing onStart={() => setShowSlider(true)} />
+      ) : (
+        <div className={`page slider-page enter`}>
+          <h1 className="text-center mt-4 visually-hidden">Welcome to My Surprise App</h1>
+          <ImageSlider />
+        </div>
+      )}
     </div>
   );
 }
